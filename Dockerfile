@@ -1,4 +1,4 @@
-FROM bellsoft/hardened-liberica-runtime-container:jdk-25.0.5.1-cds-musl@sha256:31ea2cc20a73ddf472f358ae98023a0b0a46d4ead6b3264c9b72d5ca55d71c0e AS build
+FROM bellsoft/hardened-liberica-runtime-container:jdk-25.0.5.1-cds-musl@sha256:41d5f2474b8cd2afd0844d333cd706664d756dd83d2f634c9802183d3134c1aa AS build
 WORKDIR /usr/src/app
 # health probe for the runtime image, which has no shell, curl or wget
 COPY ./docker/healthcheck/HealthCheck.java ./healthcheck/
