@@ -1,4 +1,4 @@
-FROM bellsoft/hardened-liberica-runtime-container:jdk-25.0.5.1-cds-musl@sha256:acea30a6933735e0474192553cb7ffab84aa6e01028c75f5be2b3960152fc30e AS build
+FROM bellsoft/hardened-liberica-runtime-container:jdk-25.0.5.1-cds-musl@sha256:3f2f4643feff71c2e7b3c6a8ef60b4328016defa0bd8a1038c6a536e7a708975 AS build
 WORKDIR /usr/src/app
 # health probe for the runtime image, which has no shell, curl or wget
 COPY ./docker/healthcheck/HealthCheck.java ./healthcheck/
@@ -30,7 +30,7 @@ ARG BUILD_ARG="bootJar"
 RUN --mount=type=cache,target=/root/.gradle \
     ./gradlew ${BUILD_ARG}
 
-FROM bellsoft/hardened-liberica-runtime-container:jre-25.0.5.1-cds-distroless-musl@sha256:e137c6a0974aa82260a154596a3b2406025178ba39e8ba9d001fc3bb01c57c71 AS app
+FROM bellsoft/hardened-liberica-runtime-container:jre-25.0.5.1-cds-distroless-musl@sha256:2eff8abbc69b8ed6e0917d9ddae04f8a4907c140522fb6a724f7b78361edfea5 AS app
 # distroless: no shell or package manager; run as the image's non-root appuser
 USER 10001:10001
 WORKDIR /home/appuser
