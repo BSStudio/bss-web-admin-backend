@@ -5,7 +5,7 @@ version = "0.0.0"
 requires-python = "==3.15.*"
 dependencies = [
   "sqlfluff==4.6.1",
-  "squawk-cli==2.76.0",
+  "squawk-cli==2.77.0",
 ]
 
 [tool.uv]
